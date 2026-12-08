@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { CategoryIndex } from "@/components/category-index";
+import { SearchBar } from "@/components/search-bar";
 import { CtaBand, PageHero } from "@/components/ui";
 import { categories } from "@/lib/catalog";
 import { seoKeywords } from "@/lib/seo";
@@ -73,6 +74,9 @@ export default function ProductsPage({ searchParams }: PageProps<"/products">) {
 
       <section className="py-10 md:py-14">
         <div className="shell">
+          <div className="mb-4 max-w-[620px]">
+            <SearchBar variant="inline" placeholder="Start typing — rice, steel, pharma, solar…" />
+          </div>
           <Suspense
             fallback={<div className="h-[620px] animate-pulse rounded-2xl bg-white/70" aria-hidden="true" />}
           >

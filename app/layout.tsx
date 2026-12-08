@@ -87,8 +87,9 @@ const organizationSchema = {
   areaServed: "Worldwide",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Ahmedabad",
-    addressRegion: "Gujarat",
+    streetAddress: "66 Basant Avenue, Pakhowal Road",
+    addressLocality: "Ludhiana",
+    addressRegion: "Punjab",
     addressCountry: "IN",
   },
   contactPoint: {

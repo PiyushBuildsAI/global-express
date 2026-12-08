@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, Check, MapPin, PackageCheck, ShieldCheck } from "lucide-react";
 import { CtaBand, PageHero } from "@/components/ui";
 import { categories, categoriesByGroup } from "@/lib/catalog";
+import { site } from "@/lib/site";
 import {
   categoryKeywords,
   categorySeoDescription,
@@ -48,7 +49,7 @@ export default async function ProductCategoryPage({ params }: PageProps<"/produc
     "@type": "CollectionPage",
     name: category.name,
     description: category.summary,
-    url: `https://www.globalexpress.in/products/${category.slug}`,
+    url: `${site.url.replace(/\/$/, "")}/products/${category.slug}`,
     isPartOf: { "@type": "WebSite", name: "Global Express" },
   };
 

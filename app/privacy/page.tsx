@@ -52,7 +52,7 @@ export default function PrivacyPage() {
         {
           title: "Your rights",
           body: [
-            "You may request access to the information we hold about your company, ask for corrections, or ask us to stop marketing communications at any time by writing to info@globalexpress.in.",
+            "You may request access to the information we hold about your company, ask for corrections, or ask us to stop marketing communications at any time by writing to info@globalexpress.group.",
           ],
         },
         {

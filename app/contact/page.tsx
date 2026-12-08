@@ -39,7 +39,7 @@ const faqs = [
   },
   {
     q: "What information should I include with an enquiry?",
-    a: "Product and specification, quantity, destination or delivery city, target price and required timeline. A specification sheet or product photo helps us respond with an accurate quotation.",
+                        a: "The product and what you need done — quantity, destination or delivery city, and any specification you already have. If you only have a product name or a photo, send that; we will ask the rest on the call.",
   },
 ];
 
@@ -50,7 +50,13 @@ async function EnquirySlot({
 }) {
   const params = await searchParams;
   const type = typeof params.type === "string" ? params.type : "export";
-  return <EnquiryForm initialType={type} />;
+  const request =
+    typeof params.request === "string"
+      ? params.request
+      : typeof params.product === "string"
+        ? params.product
+        : "";
+  return <EnquiryForm initialType={type} initialMessage={request} />;
 }
 
 export default function ContactPage({ searchParams }: PageProps<"/contact">) {
@@ -146,6 +152,27 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
                   <Globe2 size={13} strokeWidth={2} className="mt-0.5 shrink-0 text-royal" />
                   English · Hindi · Gujarati
                 </p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-white p-5">
+              <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-royal">
+                Our offices
+              </p>
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                {site.offices.map((office) => (
+                  <div key={office.city} className="rounded-xl border border-line bg-paper/50 p-3">
+                    <p className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.08em] text-muted">
+                      <MapPin size={11} strokeWidth={2.2} className="shrink-0 text-royal" />
+                      {office.role}
+                    </p>
+                    <p className="mt-1.5 text-[13px] font-bold text-ink">{office.city}</p>
+                    {"address" in office ? (
+                      <p className="text-[10.5px] leading-4 text-muted">{office.address}</p>
+                    ) : null}
+                    <p className="text-[10.5px] text-muted">{office.state}</p>
+                  </div>
+                ))}
               </div>
             </div>
 

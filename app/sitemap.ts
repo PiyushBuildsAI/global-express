@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/import-services", priority: 0.9, changeFrequency: "monthly" },
     { path: "/product-sourcing", priority: 0.9, changeFrequency: "monthly" },
     { path: "/products", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/trade-insights", priority: 0.8, changeFrequency: "weekly" },
     { path: "/industries", priority: 0.7, changeFrequency: "monthly" },
     { path: "/global-markets", priority: 0.8, changeFrequency: "monthly" },
     { path: "/our-network", priority: 0.8, changeFrequency: "monthly" },

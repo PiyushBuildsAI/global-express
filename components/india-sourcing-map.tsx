@@ -27,7 +27,53 @@ const smallStates = new Set([
   "Andaman and Nicobar Islands",
 ]);
 
-const labelPorts = new Set(["Mundra", "Nhava Sheva", "Cochin", "Chennai", "Haldia"]);
+const labelPorts = new Set([
+  "Mundra",
+  "Kandla",
+  "Nhava Sheva",
+  "Mormugao",
+  "New Mangalore",
+  "Cochin",
+  "Tuticorin",
+  "Chennai",
+  "Visakhapatnam",
+  "Paradip",
+  "Haldia",
+  "Kolkata",
+]);
+
+const portByName = new Map<string, (typeof INDIA_PORTS)[number]>(
+  INDIA_PORTS.map((port) => [port.name, port])
+);
+
+function portLane(names: string[]) {
+  const points = names
+    .map((name) => portByName.get(name))
+    .filter((port): port is (typeof INDIA_PORTS)[number] => Boolean(port));
+  if (points.length < 2) return "";
+  return points
+    .map((port, index) => {
+      if (index === 0) return `M ${port.x} ${port.y}`;
+      const previous = points[index - 1];
+      const mx = (previous.x + port.x) / 2;
+      const my = (previous.y + port.y) / 2;
+      return `Q ${mx} ${my + 12} ${port.x} ${port.y}`;
+    })
+    .join(" ");
+}
+
+const coastalLane = portLane([
+  "Mundra",
+  "Nhava Sheva",
+  "New Mangalore",
+  "Cochin",
+  "Tuticorin",
+  "Chennai",
+  "Visakhapatnam",
+  "Paradip",
+  "Haldia",
+  "Kolkata",
+]);
 
 export function IndiaSourcingMap({ compact = false }: { compact?: boolean }) {
   const [selectedSlug, setSelectedSlug] = useState("gujarat");
@@ -50,9 +96,9 @@ export function IndiaSourcingMap({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[0.88fr_1.12fr]">
+    <div className="grid gap-5 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
       <div className="order-2 lg:order-1">
-        <div className="flex h-full flex-col rounded-2xl border border-line bg-white p-5 shadow-[0_22px_48px_-40px_rgba(8,36,74,.5)] md:p-6">
+        <div className="flex flex-col rounded-2xl border border-line bg-white p-5 shadow-[0_22px_48px_-40px_rgba(8,36,74,.5)] md:p-6">
           <div className="flex items-center justify-between gap-4 border-b border-line pb-3.5">
             <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">
               Sourcing profile
@@ -60,6 +106,32 @@ export function IndiaSourcingMap({ compact = false }: { compact?: boolean }) {
             <span className="rounded-full bg-paper px-2.5 py-1 text-[10px] font-bold text-royal">
               {selected.type}
             </span>
+          </div>
+
+          <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-line bg-paper px-3 py-2">
+            <label htmlFor="state-select" className="text-[11px] font-semibold text-muted">
+              Jump to a state
+            </label>
+            <div className="relative">
+              <select
+                id="state-select"
+                aria-label="Select an Indian state or union territory"
+                value={selected.slug}
+                onChange={(event) => setSelectedSlug(event.target.value)}
+                className="h-8 min-w-[164px] appearance-none rounded-full border border-line bg-white pl-3 pr-8 text-[11px] font-semibold text-ink focus:border-royal focus:outline-none"
+              >
+                {sourcingStates.map((state) => (
+                  <option key={state.slug} value={state.slug}>
+                    {state.name}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                size={12}
+                aria-hidden="true"
+                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted"
+              />
+            </div>
           </div>
 
           <div className="pt-4">
@@ -103,7 +175,7 @@ export function IndiaSourcingMap({ compact = false }: { compact?: boolean }) {
               </p>
             </div>
 
-            <div className="mt-auto pt-4">
+            <div className="pt-5">
               <Link
                 href={`/contact?type=export&state=${selected.slug}`}
                 className="btn btn-royal group w-full"
@@ -116,32 +188,6 @@ export function IndiaSourcingMap({ compact = false }: { compact?: boolean }) {
                 />
               </Link>
             </div>
-          </div>
-        </div>
-
-        <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-line bg-white px-3.5 py-2.5">
-          <label htmlFor="state-select" className="text-[11.5px] font-semibold text-muted">
-            Jump to a state
-          </label>
-          <div className="relative">
-            <select
-              id="state-select"
-              aria-label="Select an Indian state or union territory"
-              value={selected.slug}
-              onChange={(event) => setSelectedSlug(event.target.value)}
-              className="h-9 min-w-[170px] appearance-none rounded-full border border-line bg-paper pl-3 pr-8 text-[11.5px] font-semibold text-ink focus:border-royal focus:outline-none"
-            >
-              {sourcingStates.map((state) => (
-                <option key={state.slug} value={state.slug}>
-                  {state.name}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              size={12}
-              aria-hidden="true"
-              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted"
-            />
           </div>
         </div>
       </div>
@@ -260,25 +306,44 @@ export function IndiaSourcingMap({ compact = false }: { compact?: boolean }) {
               />
             ))}
 
+            {coastalLane && (
+              <>
+                <path
+                  d={coastalLane}
+                  fill="none"
+                  stroke="#f0c04a"
+                  strokeOpacity="0.35"
+                  strokeWidth="1.1"
+                  strokeDasharray="3 5"
+                  className="route-flow"
+                />
+                <g aria-hidden="true">
+                  <path d="M -4 1 L 4 1 L 2.5 3.6 L -2.5 3.6 Z" fill="#ffe6a3" />
+                  <animateMotion dur="16s" repeatCount="indefinite" path={coastalLane} />
+                </g>
+              </>
+            )}
+
             {INDIA_PORTS.map((port) => (
               <g key={port.name} pointerEvents="none">
-                <circle cx={port.x} cy={port.y} r="2.3" fill="#f0c04a" />
+                <title>{port.name} port</title>
                 <circle
                   cx={port.x}
                   cy={port.y}
                   r="7"
                   fill="none"
                   stroke="#f0c04a"
-                  strokeOpacity="0.3"
+                  strokeOpacity="0.26"
                   strokeWidth="0.8"
                 />
+                <circle cx={port.x} cy={port.y} r="2.4" fill="#f0c04a" />
                 {!compact && labelPorts.has(port.name) && (
                   <text
                     x={port.x + 8}
                     y={port.y + 3}
                     fill="#ffe6a3"
                     fillOpacity="0.85"
-                    fontSize="9.5"
+                    fontSize="8.6"
                     fontFamily="var(--font-manrope)"
                   >
                     {port.name}
@@ -286,6 +351,11 @@ export function IndiaSourcingMap({ compact = false }: { compact?: boolean }) {
                 )}
               </g>
             ))}
+
+            <g pointerEvents="none" fill="#8ad5ff" fillOpacity="0.35" fontSize="8" fontStyle="italic" fontFamily="var(--font-manrope)">
+              <text x="30" y="410" transform="rotate(-72 30 410)">Arabian Sea</text>
+              <text x="286" y="468" transform="rotate(38 286 468)">Bay of Bengal</text>
+            </g>
           </svg>
 
           <div className="absolute bottom-4 right-4 hidden items-center gap-4 rounded-full bg-navy/70 px-3 py-1.5 text-[10.5px] text-white/60 backdrop-blur-sm sm:flex">

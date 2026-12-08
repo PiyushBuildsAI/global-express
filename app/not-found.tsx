@@ -32,7 +32,7 @@ export default function NotFound() {
           </div>
           <p className="mt-8 flex items-center gap-2 text-[11.5px] text-white/40">
             <MapPin size={13} strokeWidth={2} />
-            Ahmedabad · Mundra · Nhava Sheva · Chennai
+            Noida · Chennai · Pune · Ludhiana
           </p>
         </div>
       </div>

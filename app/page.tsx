@@ -12,17 +12,19 @@ import {
   MapPin,
   PackageCheck,
   Plane,
-  Search,
   ShieldCheck,
   Ship,
   Timer,
   Truck,
   Users,
 } from "lucide-react";
+import { BrandMarquee } from "@/components/brand-marquee";
 import { GlobalMarketsMap } from "@/components/global-markets-map";
+import { SearchBar } from "@/components/search-bar";
 import { IndiaGlowMap } from "@/components/india-glow-map";
 import { IndiaSourcingMap } from "@/components/india-sourcing-map";
 import { ArrowLink, CtaBand, SectionHead, industryIcons } from "@/components/ui";
+import { featuredBrands } from "@/lib/brands";
 import { industries } from "@/lib/industries";
 import { marketRegions } from "@/lib/markets";
 import { site } from "@/lib/site";
@@ -191,7 +193,7 @@ const steps = [
 ];
 
 const heroStats = [
-  { value: "1998", label: "Trusted since" },
+  { value: site.founded, label: "Trusted since" },
   { value: String(marketCount), label: "Markets served" },
   { value: "100%", label: "Pre-shipment checked" },
 ];
@@ -217,19 +219,19 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#04142a] via-transparent to-transparent lg:from-[#04142a]/45" />
             </div>
 
-            <div className="relative px-5 pb-12 pt-9 sm:px-9 md:pb-16 md:pt-12 lg:px-12 lg:pb-14 lg:pt-14">
+            <div className="relative flex flex-col px-5 pb-9 pt-8 sm:px-9 md:pb-10 md:pt-9 lg:min-h-[400px] lg:justify-center lg:px-12 lg:pb-9 lg:pt-9 2xl:px-14 2xl:pb-8 2xl:pt-8">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-white/80 backdrop-blur-sm">
                 <BadgeCheck size={13} className="text-gold" strokeWidth={2.2} />
                 India&apos;s trusted trade house since {site.founded}
               </div>
 
-              <h1 className="display mt-5 max-w-[720px] text-[36px] text-white sm:text-[48px] lg:text-[54px] xl:text-[60px]">
+              <h1 className="display mt-4 max-w-[640px] text-[32px] text-white sm:text-[42px] lg:text-[46px] xl:text-[48px] 2xl:text-[44px]">
                 Your global trade
                 <br />
                 partner from <span className="text-sky-2">India</span>.
               </h1>
 
-              <p className="mt-4 max-w-[520px] text-[13.5px] leading-6 text-white/70 md:text-[14.5px] md:leading-7">
+              <p className="mt-3 max-w-[500px] text-[13px] leading-6 text-white/70 md:text-[14px] md:leading-7 2xl:mt-3 2xl:max-w-[510px] 2xl:text-[13.5px] 2xl:leading-6">
                 From India to the world, from the world to India. Direct
                 manufacturer access, in-house inspection and one accountable desk
                 for import, export and product sourcing.
@@ -254,26 +256,8 @@ export default function Home() {
                 </Link>
               </div>
 
-              <form action="/products" method="get" role="search" className="mt-8 max-w-[560px]">
-                <label htmlFor="sourcing-search" className="sr-only">
-                  Search for products, categories or markets
-                </label>
-                <div className="flex items-center gap-1 rounded-full border border-white/20 bg-white p-1 shadow-[0_18px_40px_-24px_rgba(0,0,0,.7)]">
-                  <Search size={17} strokeWidth={2} className="ml-3 shrink-0 text-muted" aria-hidden="true" />
-                  <input
-                    id="sourcing-search"
-                    name="q"
-                    type="search"
-                    placeholder="Search products or categories…"
-                    className="h-10 min-w-0 flex-1 bg-transparent px-2 text-[13px] text-ink outline-none placeholder:text-muted/70"
-                  />
-                  <button
-                    type="submit"
-                    className="h-10 shrink-0 rounded-full bg-royal px-5 text-[12.5px] font-bold text-white transition-colors hover:bg-royal-2"
-                  >
-                    Search
-                  </button>
-                </div>
+              <div className="mt-5 max-w-[520px]">
+                <SearchBar variant="hero" />
                 <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
                   <span className="mr-1 text-white/50">Popular:</span>
                   {["Basmati rice", "Spices", "Cotton", "Steel", "Pharma", "Auto parts"].map(
@@ -288,9 +272,9 @@ export default function Home() {
                     )
                   )}
                 </div>
-              </form>
+              </div>
 
-              <dl className="mt-9 grid max-w-[520px] grid-cols-3 gap-3 border-t border-white/12 pt-5">
+              <dl className="mt-7 grid max-w-[500px] grid-cols-3 gap-3 border-t border-white/12 pt-4 2xl:mt-5 2xl:max-w-[500px]">
                 {heroStats.map((stat) => (
                   <div key={stat.label}>
                     <dd className="text-[22px] font-extrabold leading-none text-white">{stat.value}</dd>
@@ -334,6 +318,30 @@ export default function Home() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Brands marquee */}
+      <section className="border-b border-line bg-white py-6 md:py-7">
+        <div className="shell flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
+          <div className="shrink-0 md:max-w-[210px]">
+            <p className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-royal">
+              Brand &amp; category desk
+            </p>
+            <p className="mt-1.5 text-[15px] font-extrabold leading-5 tracking-[-0.02em] text-ink">
+              Names we source, move and place
+            </p>
+            <Link
+              href="/trade-insights"
+              className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] font-bold text-muted transition-colors hover:text-royal"
+            >
+              Trade insights
+              <ArrowRight size={11} strokeWidth={2.4} />
+            </Link>
+          </div>
+          <div className="min-w-0 flex-1">
+            <BrandMarquee brands={featuredBrands} />
           </div>
         </div>
       </section>
@@ -497,7 +505,7 @@ export default function Home() {
             <SectionHead
               eyebrow="Why buyers stay"
               title="The advantage of an old, accountable trade house"
-              copy="Two and a half decades of relationships, direct factory access and inspection discipline — the reasons international buyers keep coming back."
+              copy="A decade of relationships, direct factory access and inspection discipline — the reasons international buyers keep coming back."
               link="/about"
               linkLabel="Our story"
             />
@@ -586,10 +594,10 @@ export default function Home() {
           <div>
             <p className="eyebrow">Proven at scale</p>
             <h2 className="display mt-3 text-[27px] sm:text-[34px]">
-              Two and a half decades of India–world trade
+              A decade of India–world trade
             </h2>
             <p className="mt-3 max-w-[420px] text-[13px] leading-6 text-muted">
-              We started as a regional sourcing desk in Ahmedabad in {site.founded}.
+              We started as a regional sourcing desk in India in {site.founded}.
               Today our desk covers every Indian state and buyers across nine world
               regions — with the same private network and the same inspection discipline.
             </p>
@@ -601,7 +609,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
-              { value: "1998", label: "Founded", copy: "Ahmedabad, Gujarat", icon: Timer },
+              { value: site.founded, label: "Founded", copy: `India · ${site.offices[0].city}`, icon: Timer },
               { value: "36", label: "States & UTs", copy: "Full India coverage", icon: MapPin },
               { value: "38", label: "Verticals", copy: "Agri to aerospace", icon: Boxes },
               { value: String(marketCount), label: "Markets", copy: "Across nine regions", icon: Globe2 },
@@ -678,8 +686,55 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Trade insights */}
+      <section className="border-t border-line bg-white py-12 md:py-16">
+        <div className="shell grid gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div>
+            <p className="eyebrow">Trade intelligence</p>
+            <h2 className="display mt-3 text-[26px] sm:text-[32px]">
+              What is moving in India&apos;s import and export
+            </h2>
+            <p className="mt-2.5 max-w-[440px] text-[13px] leading-6 text-muted">
+              Reported product lanes, foreign brands entering India and Indian brands
+              selling abroad — the list our desk actually works from.
+            </p>
+            <Link href="/trade-insights" className="btn btn-outline-dark mt-5">
+              See the full trade map
+              <ArrowRight size={14} strokeWidth={2.2} />
+            </Link>
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-line">
+            {[
+              { direction: "Import", product: "Doped silicon wafers", market: "Semiconductor supply chain" },
+              { direction: "Entering India", product: "Medicube · South Korea", market: "Age-R skincare devices" },
+              { direction: "Export", product: "Frozen food products", market: "Canada" },
+              { direction: "Export", product: "Networking equipment", market: "USA, Netherlands" },
+            ].map((item) => (
+              <div
+                key={item.product}
+                className="grid gap-1.5 border-b border-line bg-paper/40 px-4 py-3.5 last:border-b-0 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-3"
+              >
+                <span
+                  className={`w-fit rounded-full px-2 py-1 text-[9px] font-extrabold uppercase tracking-[0.06em] ${
+                    item.direction === "Import"
+                      ? "bg-royal/10 text-royal"
+                      : item.direction === "Export"
+                        ? "bg-leaf/10 text-leaf"
+                        : "bg-gold/20 text-[#8a6100]"
+                  }`}
+                >
+                  {item.direction}
+                </span>
+                <span className="text-[12.5px] font-bold text-ink">{item.product}</span>
+                <span className="text-[10.5px] text-muted">{item.market}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Industries */}
-      <section className="bg-white py-12 md:py-16">
+      <section className="border-t border-line bg-white py-12 md:py-16">
         <div className="shell">
           <SectionHead
             eyebrow="Industries we serve"

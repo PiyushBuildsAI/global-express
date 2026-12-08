@@ -6,7 +6,12 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Mail, Menu, Phone, X } from "lucide-react";
 import { actionLinks, primaryNav, site } from "@/lib/site";
 import { Logo } from "@/components/logo";
-import { InstagramIcon, LinkedInIcon, XIcon } from "@/components/social-icons";
+import { FacebookIcon, InstagramIcon } from "@/components/social-icons";
+
+const socials = [
+  { label: "Instagram", icon: InstagramIcon, href: site.socials[0].href },
+  { label: "Facebook", icon: FacebookIcon, href: site.socials[1].href },
+];
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -44,11 +49,7 @@ export function SiteHeader() {
               {site.phone}
             </a>
             <span className="flex items-center gap-2.5 border-l border-white/15 pl-5">
-              {[
-                { label: "LinkedIn", icon: LinkedInIcon, href: site.socials[0].href },
-                { label: "Instagram", icon: InstagramIcon, href: site.socials[1].href },
-                { label: "X", icon: XIcon, href: site.socials[2].href },
-              ].map(({ label, icon: Icon, href }) => (
+              {socials.map(({ label, icon: Icon, href }) => (
                 <a
                   key={label}
                   href={href}
@@ -96,16 +97,10 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2.5">
             <Link
-              href="/login"
-              className="hidden rounded-full border border-line px-4 py-2.5 text-[11.5px] font-bold text-ink/70 transition-colors hover:border-royal/40 hover:text-royal xl:inline-flex"
-            >
-              Client login
-            </Link>
-            <Link
-              href="/login"
+              href="/contact"
               className="group hidden items-center gap-2 rounded-full bg-royal px-4 py-2.5 text-[11.5px] font-bold text-white shadow-[0_10px_24px_-14px_rgba(18,87,196,.95)] transition-colors hover:bg-royal-2 sm:inline-flex"
             >
-              Login / Register
+              Start an enquiry
               <ArrowUpRight
                 size={13}
                 strokeWidth={2.2}
@@ -175,9 +170,6 @@ export function SiteHeader() {
                   <ArrowUpRight size={15} strokeWidth={2} />
                 </Link>
               ))}
-              <Link href="/login" onClick={() => setOpen(false)} className="btn btn-royal w-full">
-                Login / Register
-              </Link>
             </div>
             <div className="mt-8 space-y-2 rounded-xl bg-paper p-4 text-[12.5px] text-muted">
               <a href={`mailto:${site.email}`} className="block hover:text-royal">{site.email}</a>

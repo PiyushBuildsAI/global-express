@@ -29,7 +29,7 @@ export const seoKeywords = {
   about: [
     "India import export company",
     "trusted export company India",
-    "sourcing company since 1998",
+    "sourcing company since 2016",
     "Indian trade house",
     "import export company Ahmedabad",
     "global trade company Gujarat",
@@ -130,7 +130,6 @@ export const seoKeywords = {
     "request export quotation India",
     "global express contact",
   ],
-  login: ["client portal global express", "export order tracking India"],
 } as const;
 
 export function categoryKeywords(category: Category): string[] {

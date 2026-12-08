@@ -2,21 +2,13 @@ import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { footerColumns, legalLinks, site } from "@/lib/site";
 import { Logo } from "@/components/logo";
-import { NewsletterForm } from "@/components/newsletter-form";
-import {
-  FacebookIcon,
-  InstagramIcon,
-  LinkedInIcon,
-  XIcon,
-} from "@/components/social-icons";
+import { FacebookIcon, InstagramIcon } from "@/components/social-icons";
 
 const copyrightYear = 2026;
 
 const socials = [
-  { label: "LinkedIn", icon: LinkedInIcon, href: site.socials[0].href },
-  { label: "Instagram", icon: InstagramIcon, href: site.socials[1].href },
-  { label: "X", icon: XIcon, href: site.socials[2].href },
-  { label: "Facebook", icon: FacebookIcon, href: site.socials[3].href },
+  { label: "Instagram", icon: InstagramIcon, href: site.socials[0].href },
+  { label: "Facebook", icon: FacebookIcon, href: site.socials[1].href },
 ];
 
 export function SiteFooter() {
@@ -100,13 +92,6 @@ export function SiteFooter() {
                 </a>
               ))}
             </div>
-            <p className="mt-7 text-[11px] font-bold uppercase tracking-[0.14em] text-sky-2/80">
-              Trade notes
-            </p>
-            <p className="mt-2 text-[12px] leading-5 text-white/45">
-              Monthly sourcing and freight notes for buyers and exporters.
-            </p>
-            <NewsletterForm />
             <Link
               href="/contact"
               className="mt-6 inline-flex items-center gap-2 text-[12.5px] font-bold text-gold transition-colors hover:text-gold-2"
@@ -117,9 +102,24 @@ export function SiteFooter() {
           </div>
         </div>
 
+        <div className="grid gap-5 border-t border-white/10 py-8 sm:grid-cols-2 lg:grid-cols-4">
+          {site.offices.map((office) => (
+            <div key={office.city}>
+              <p className="text-[9.5px] font-bold uppercase tracking-[0.14em] text-gold/75">
+                {office.role}
+              </p>
+              <p className="mt-1.5 text-[13px] font-bold text-white">{office.city}</p>
+              {"address" in office ? (
+                <p className="mt-0.5 text-[11px] leading-4 text-white/55">{office.address}</p>
+              ) : null}
+              <p className="mt-0.5 text-[11px] text-white/40">{office.state}, India</p>
+            </div>
+          ))}
+        </div>
+
         <div className="flex flex-col gap-4 border-t border-white/10 py-6 text-[11.5px] text-white/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {copyrightYear} {site.legalName}. All rights reserved. · Made in India 🇮🇳
+            © {copyrightYear} {site.legalName}. All Rights Reserved. · Made in India 🇮🇳
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {legalLinks.map((link) => (

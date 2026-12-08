@@ -5,21 +5,30 @@ export const site = {
   shortDescription:
     "India's import, export, product sourcing and international trade management partner.",
   description:
-    "Global Express connects Indian manufacturers and products with international buyers, and helps Indian businesses source from markets worldwide through a private manufacturer network, in-house inspection and one accountable trade desk. Trusted since 1998.",
+    "Global Express connects Indian manufacturers and products with international buyers, and helps Indian businesses source from markets worldwide through a private manufacturer network, in-house inspection and one accountable trade desk. Trusted since 2016.",
   metaDescription:
-    "Import, export and product sourcing from India. Direct manufacturer access, inspection and one accountable trade desk. Trusted since 1998.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.globalexpress.in",
-  email: "info@globalexpress.in",
-  phone: "+91 1800 123 4567",
-  phoneHref: "tel:+9118001234567",
-  whatsapp: "https://wa.me/9118001234567",
-  location: "Ahmedabad, Gujarat, India",
+    "Import, export and product sourcing from India. Direct manufacturer access, inspection and one accountable trade desk. Trusted since 2016.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.globalexpress.group",
+  email: "info@globalexpress.group",
+  phone: "+91 91155 53553",
+  phoneHref: "tel:+919115553553",
+  whatsapp: "https://wa.me/919115553553",
+  location: "66 Basant Avenue, Pakhowal Road, Ludhiana, Punjab, India",
+  offices: [
+    {
+      city: "Ludhiana",
+      role: "Corporate office",
+      state: "Punjab",
+      address: "66 Basant Avenue, Pakhowal Road",
+    },
+    { city: "Noida", role: "Office", state: "Uttar Pradesh" },
+    { city: "Chennai", role: "Office", state: "Tamil Nadu" },
+    { city: "Pune", role: "Office", state: "Maharashtra" },
+  ],
   hours: "Monday–Saturday, 09:30–18:30 IST",
-  founded: "1998",
+  founded: "2016",
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
     { label: "Instagram", href: "https://www.instagram.com/" },
-    { label: "X", href: "https://x.com/" },
     { label: "Facebook", href: "https://www.facebook.com/" },
   ],
 } as const;
@@ -60,6 +69,7 @@ export const footerColumns = [
       { label: "India sourcing map", href: "/our-network#india-map" },
       { label: "Global markets", href: "/global-markets" },
       { label: "Product directory", href: "/products" },
+      { label: "Trade insights", href: "/trade-insights" },
       { label: "Industries we serve", href: "/industries" },
       { label: "Our private network", href: "/our-network" },
     ],
@@ -69,7 +79,6 @@ export const footerColumns = [
     links: [
       { label: "About Global Express", href: "/about" },
       { label: "Contact the trade desk", href: "/contact" },
-      { label: "Client portal", href: "/login" },
       { label: "Become a partner", href: "/contact?type=partner" },
       { label: "Careers", href: "/contact?type=careers" },
     ],

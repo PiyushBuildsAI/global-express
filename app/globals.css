@@ -534,6 +534,44 @@
   }
 }
 
+.brand-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.brand-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 64s linear infinite;
+}
+
+.brand-marquee:hover .brand-marquee-track,
+.brand-marquee:focus-within .brand-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow-x: auto;
+  }
+
+  .brand-marquee-track {
+    animation: none;
+  }
+}
+
+/* Desktop presentation scale.
+   The approved look is the layout at ~133% zoom; applying that factor here
+   makes it the default at 100% on desktop screens. */
+@media (min-width: 1440px) {
+  body {
+    zoom: 1.33;
+  }
+}
+
 select.field option {
   background-color: #fff;
   color: var(--color-ink);

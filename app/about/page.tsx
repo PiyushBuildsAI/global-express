@@ -17,9 +17,9 @@ import { site } from "@/lib/site";
 import { seoKeywords } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "About Our India Trade House Since 1998",
+  title: "About Our India Trade House Since 2016",
   description:
-    "Global Express is an Ahmedabad-based import, export and sourcing company. Since 1998 we have connected Indian manufacturers with buyers in 45 markets.",
+    "Global Express is a Ludhiana-based import, export and sourcing company. Since 2016 we have connected Indian manufacturers with buyers in 45 markets.",
   keywords: [...seoKeywords.about],
   alternates: { canonical: "/about" },
 };
@@ -53,14 +53,14 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="Since 1998"
+        eyebrow="Since 2016"
         title={
           <>
             An Indian trade house the world has relied on for{" "}
-            <span className="text-sky-2">25 years</span>.
+            <span className="text-sky-2">10 years</span>.
           </>
         }
-        intro="Global Express began as a regional sourcing desk in Ahmedabad. Today the same team coordinates manufacturers across every Indian state and suppliers across nine world regions — still with one manager accountable for your file."
+        intro="Global Express began as a regional sourcing desk in India. Today the same team coordinates manufacturers across every Indian state and suppliers across nine world regions — still with one manager accountable for your file."
         crumbs={[{ label: "About Us" }]}
         image="/images/ship-at-sea.jpg"
         imageAlt="Container ship at sea carrying export cargo"
@@ -92,7 +92,7 @@ export default function AboutPage() {
                 Headquarters
               </p>
               <p className="mt-1 text-[12.5px] font-semibold text-white">
-                Ahmedabad, Gujarat — India&apos;s western trade gateway
+                Corporate office — 66 Basant Avenue, Pakhowal Road, Ludhiana
               </p>
             </div>
           </div>
@@ -104,14 +104,14 @@ export default function AboutPage() {
             </h2>
             <div className="mt-4 space-y-3 text-[13px] leading-6 text-ink/70">
               <p>
-                In 1998, Indian manufacturing was opening to the world but buyers
+                In 2016, Indian manufacturing was opening to the world but buyers
                 abroad had no reliable way to reach the right factory. We started by
                 sourcing textiles and engineering goods for a handful of overseas
                 importers — visiting units, checking capacity, standing on the
                 factory floor at inspection.
               </p>
               <p>
-                Twenty-five years later the categories have widened to 38 verticals
+                A decade later the categories have widened to 38 verticals
                 and the network spans every state, but the operating model has not
                 changed. We know the manufacturers personally, we negotiate directly,
                 and we do not hand your file to a third party.
@@ -134,6 +134,58 @@ export default function AboutPage() {
               <span className="flex items-center gap-1.5">
                 <Globe2 size={14} className="text-royal" strokeWidth={2.2} />
                 Nine trade regions
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line py-12 md:py-16">
+        <div className="shell grid gap-8 lg:grid-cols-[0.42fr_0.58fr] lg:items-center">
+          <div className="relative aspect-[4/5] w-full max-w-[420px] overflow-hidden rounded-2xl border border-line bg-white">
+            <Image
+              src="/images/chandan-girdhar.jpg"
+              alt="Chandan Girdhar, founder of Global Express"
+              fill
+              quality={90}
+              sizes="(min-width: 1024px) 32vw, (min-width: 640px) 420px, 100vw"
+              className="object-cover object-top"
+            />
+            <div className="absolute inset-x-3 bottom-3 rounded-xl bg-navy/88 px-4 py-3 backdrop-blur-sm">
+              <p className="text-[15px] font-bold text-white">Chandan Girdhar</p>
+              <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-sky-2">
+                Founder &amp; Managing Director
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <p className="eyebrow">The founder</p>
+            <h2 className="display mt-3 text-[27px] sm:text-[34px]">
+              &ldquo;Know the factory. Inspect the goods. Keep one person
+              accountable.&rdquo;
+            </h2>
+            <div className="mt-4 space-y-3 text-[13px] leading-6 text-ink/70">
+              <p>
+                Chandan Girdhar founded Global Express in {site.founded} with a
+                simple observation: buyers abroad did not need another directory of
+                suppliers, they needed someone on the factory floor who could tell
+                them the truth about capacity, quality and timing.
+              </p>
+              <p>
+                That principle still runs the company. Every engagement has a named
+                manager, every consignment is inspected before it ships, and no
+                supplier name, rate or sourcing arrangement leaves the file.
+              </p>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[11.5px] font-semibold text-ink/75">
+              <span className="flex items-center gap-1.5">
+                <BadgeCheck size={14} className="text-leaf" strokeWidth={2.2} />
+                Founder-led since {site.founded}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck size={14} className="text-royal" strokeWidth={2.2} />
+                Confidential by default
               </span>
             </div>
           </div>
