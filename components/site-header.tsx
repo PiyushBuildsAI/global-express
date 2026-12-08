@@ -174,7 +174,7 @@ export function SiteHeader() {
             <div className="mt-8 space-y-2 rounded-xl bg-paper p-4 text-[12.5px] text-muted">
               <a href={`mailto:${site.email}`} className="block hover:text-royal">{site.email}</a>
               <a href={site.phoneHref} className="block hover:text-royal">{site.phone}</a>
-              <p>{site.location}</p>
+              <p>{site.offices[0].city}, {site.offices[0].state}, India</p>
             </div>
           </div>
         </div>

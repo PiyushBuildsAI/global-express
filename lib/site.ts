@@ -15,12 +15,7 @@ export const site = {
   whatsapp: "https://wa.me/919115553553",
   location: "66 Basant Avenue, Pakhowal Road, Ludhiana, Punjab, India",
   offices: [
-    {
-      city: "Ludhiana",
-      role: "Corporate office",
-      state: "Punjab",
-      address: "66 Basant Avenue, Pakhowal Road",
-    },
+    { city: "Ludhiana", role: "Corporate office", state: "Punjab" },
     { city: "Noida", role: "Office", state: "Uttar Pradesh" },
     { city: "Chennai", role: "Office", state: "Tamil Nadu" },
     { city: "Pune", role: "Office", state: "Maharashtra" },

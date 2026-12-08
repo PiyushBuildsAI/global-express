@@ -167,9 +167,6 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
                       {office.role}
                     </p>
                     <p className="mt-1.5 text-[13px] font-bold text-ink">{office.city}</p>
-                    {"address" in office ? (
-                      <p className="text-[10.5px] leading-4 text-muted">{office.address}</p>
-                    ) : null}
                     <p className="text-[10.5px] text-muted">{office.state}</p>
                   </div>
                 ))}

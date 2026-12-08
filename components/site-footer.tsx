@@ -47,7 +47,7 @@ export function SiteFooter() {
               </a>
               <p className="flex items-start gap-2 text-white/45">
                 <MapPin size={13} strokeWidth={1.8} className="mt-0.5 shrink-0" aria-hidden="true" />
-                {site.location}
+                {site.offices[0].city}, {site.offices[0].state}, India
               </p>
             </div>
           </div>
@@ -109,9 +109,6 @@ export function SiteFooter() {
                 {office.role}
               </p>
               <p className="mt-1.5 text-[13px] font-bold text-white">{office.city}</p>
-              {"address" in office ? (
-                <p className="mt-0.5 text-[11px] leading-4 text-white/55">{office.address}</p>
-              ) : null}
               <p className="mt-0.5 text-[11px] text-white/40">{office.state}, India</p>
             </div>
           ))}
