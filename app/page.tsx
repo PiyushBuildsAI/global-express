@@ -19,6 +19,8 @@ import {
   Users,
 } from "lucide-react";
 import { BrandMarquee } from "@/components/brand-marquee";
+import { CertificationSection } from "@/components/certification-marquee";
+import { WhoWeWorkWith } from "@/components/who-we-work-with";
 import { GlobalMarketsMap } from "@/components/global-markets-map";
 import { SearchBar } from "@/components/search-bar";
 import { IndiaGlowMap } from "@/components/india-glow-map";
@@ -321,6 +323,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Certifications & compliance */}
+      <CertificationSection />
 
       {/* Brands marquee */}
       <section className="border-b border-line bg-white py-6 md:py-7">
@@ -770,6 +775,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <WhoWeWorkWith />
 
       <CtaBand
         title="Start your global sourcing journey today."

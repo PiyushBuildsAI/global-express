@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, FileCheck2, Ship, ShieldCheck } from "lucide-react";
 import { CapabilityGrid, CtaBand, PageHero, ProcessSteps, SectionHead } from "@/components/ui";
+import { WhoWeWorkWith } from "@/components/who-we-work-with";
 import { FaqJsonLd, FaqSection } from "@/components/faq";
 import { ServiceJsonLd } from "@/components/service-json-ld";
 import { categories } from "@/lib/catalog";
@@ -204,6 +205,8 @@ export default function ExportServicesPage() {
         title="Exporting from India: common questions"
         intro="Process, documents, timelines and buyer introductions — answered without sales language. If your question is not covered, the trade desk will answer it directly."
       />
+
+      <WhoWeWorkWith />
 
       <CtaBand
         title="Have a buyer and a specification? We will handle India."

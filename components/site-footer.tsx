@@ -6,10 +6,10 @@ import { FacebookIcon, InstagramIcon } from "@/components/social-icons";
 
 const copyrightYear = 2026;
 
-const socials = [
-  { label: "Instagram", icon: InstagramIcon, href: site.socials[0].href },
-  { label: "Facebook", icon: FacebookIcon, href: site.socials[1].href },
-];
+const socials = site.socials.map((social) => ({
+  ...social,
+  icon: social.label === "Instagram" ? InstagramIcon : FacebookIcon,
+}));
 
 export function SiteFooter() {
   return (
@@ -79,18 +79,30 @@ export function SiteFooter() {
               Stay connected
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {socials.map(({ label, icon: Icon, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Global Express on ${label}`}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/65 transition-colors hover:border-gold hover:text-gold"
-                >
-                  <Icon width={15} height={15} strokeWidth={1.5} />
-                </a>
-              ))}
+              {socials.map(({ label, icon: Icon, href }) =>
+                href ? (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Global Express on ${label}`}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/65 transition-colors hover:border-gold hover:text-gold"
+                  >
+                    <Icon width={15} height={15} strokeWidth={1.5} />
+                  </a>
+                ) : (
+                  <span
+                    key={label}
+                    aria-label={`${label} — coming soon`}
+                    aria-disabled="true"
+                    title={`${label} — coming soon`}
+                    className="flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-full border border-white/10 text-white/20"
+                  >
+                    <Icon width={15} height={15} strokeWidth={1.5} />
+                  </span>
+                )
+              )}
             </div>
             <Link
               href="/contact"

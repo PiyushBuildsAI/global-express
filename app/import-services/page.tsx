@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Calculator, PackageCheck, ShieldCheck } from "lucide-react";
 import { CapabilityGrid, CtaBand, PageHero, ProcessSteps, SectionHead } from "@/components/ui";
+import { WhoWeWorkWith } from "@/components/who-we-work-with";
 import { FaqJsonLd, FaqSection } from "@/components/faq";
 import { ServiceJsonLd } from "@/components/service-json-ld";
 import { importCapabilities, importSteps } from "@/lib/services";
@@ -160,6 +161,8 @@ export default function ImportServicesPage() {
         title="Importing into India: common questions"
         intro="Duty, landed cost, origin selection and customs responsibility — the answers buyers need before committing to an import order."
       />
+
+      <WhoWeWorkWith />
 
       <CtaBand
         title="Tell us what you need to bring into India."

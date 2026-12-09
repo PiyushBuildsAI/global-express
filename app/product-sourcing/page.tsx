@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, EyeOff, Factory, Search, ShieldCheck } from "lucide-react";
 import { CtaBand, PageHero, SectionHead } from "@/components/ui";
+import { WhoWeWorkWith } from "@/components/who-we-work-with";
 import { FaqJsonLd, FaqSection } from "@/components/faq";
 import { ServiceJsonLd } from "@/components/service-json-ld";
 import { networkPrinciples, sourcingModels } from "@/lib/services";
@@ -195,6 +196,8 @@ export default function ProductSourcingPage() {
         title="Working with a sourcing agent in India"
         intro="How verification, confidentiality and fees work before you share a specification with us."
       />
+
+      <WhoWeWorkWith />
 
       <CtaBand
         title="Send us the brief. We will send back the source."

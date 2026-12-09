@@ -8,10 +8,10 @@ import { actionLinks, primaryNav, site } from "@/lib/site";
 import { Logo } from "@/components/logo";
 import { FacebookIcon, InstagramIcon } from "@/components/social-icons";
 
-const socials = [
-  { label: "Instagram", icon: InstagramIcon, href: site.socials[0].href },
-  { label: "Facebook", icon: FacebookIcon, href: site.socials[1].href },
-];
+const socials = site.socials.map((social) => ({
+  ...social,
+  icon: social.label === "Instagram" ? InstagramIcon : FacebookIcon,
+}));
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -49,18 +49,30 @@ export function SiteHeader() {
               {site.phone}
             </a>
             <span className="flex items-center gap-2.5 border-l border-white/15 pl-5">
-              {socials.map(({ label, icon: Icon, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Global Express on ${label}`}
-                  className="text-white/60 transition-colors hover:text-gold"
-                >
-                  <Icon width={12} height={12} strokeWidth={1.7} />
-                </a>
-              ))}
+              {socials.map(({ label, icon: Icon, href }) =>
+                href ? (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Global Express on ${label}`}
+                    className="text-white/60 transition-colors hover:text-gold"
+                  >
+                    <Icon width={12} height={12} strokeWidth={1.7} />
+                  </a>
+                ) : (
+                  <span
+                    key={label}
+                    aria-label={`${label} — coming soon`}
+                    aria-disabled="true"
+                    title={`${label} — coming soon`}
+                    className="cursor-not-allowed text-white/25"
+                  >
+                    <Icon width={12} height={12} strokeWidth={1.7} />
+                  </span>
+                )
+              )}
             </span>
           </div>
         </div>

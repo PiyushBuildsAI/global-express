@@ -61,6 +61,13 @@ export const metadata: Metadata = {
       ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
       : undefined,
   },
+  icons: {
+    icon: [
+      { url: "/global_express_favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+    ],
+    shortcut: "/global_express_favicon.ico",
+    apple: "/global_express_transparent.png",
+  },
   formatDetection: { telephone: true, email: true, address: true },
   other: { "site-kind": "service", "page-type": "service" },
 };
@@ -78,7 +85,12 @@ const organizationSchema = {
   name: site.name,
   legalName: site.legalName,
   url: site.url,
-  logo: `${site.url}/images/hero-port.jpg`,
+  logo: {
+    "@type": "ImageObject",
+    url: `${site.url}/global_express_transparent.png`,
+    width: 1254,
+    height: 1254,
+  },
   email: site.email,
   telephone: site.phone,
   foundingDate: site.founded,

@@ -13,6 +13,7 @@ import {
   Target,
 } from "lucide-react";
 import { CtaBand, PageHero } from "@/components/ui";
+import { WhoWeWorkWith } from "@/components/who-we-work-with";
 import { site } from "@/lib/site";
 import { seoKeywords } from "@/lib/seo";
 
@@ -289,6 +290,8 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
+
+      <WhoWeWorkWith />
 
       <CtaBand
         title="Work with a trade house that remembers your file."

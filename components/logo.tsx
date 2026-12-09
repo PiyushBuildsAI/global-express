@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 type LogoProps = {
@@ -20,15 +21,13 @@ export function Logo({ variant = "dark", className = "" }: LogoProps) {
             : "flex items-center justify-center"
         }
       >
-        {/* The supplied brand artwork is an SVG mark, served as-is. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/global-express-icon.svg"
+        <Image
+          src="/global_express_transparent.png"
           alt=""
           aria-hidden="true"
-          width={52}
-          height={46}
-          decoding="async"
+          width={88}
+          height={88}
+          priority
           className="h-10 w-auto md:h-11"
         />
       </span>

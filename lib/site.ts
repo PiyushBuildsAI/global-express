@@ -23,8 +23,12 @@ export const site = {
   hours: "Monday–Saturday, 09:30–18:30 IST",
   founded: "2016",
   socials: [
-    { label: "Instagram", href: "https://www.instagram.com/" },
-    { label: "Facebook", href: "https://www.facebook.com/" },
+    // Instagram is shown but not clickable until the business profile is ready.
+    { label: "Instagram", href: null },
+    {
+      label: "Facebook",
+      href: "https://www.facebook.com/share/1dmC5NniqW/?mibextid=wwXIfr",
+    },
   ],
 } as const;
 
