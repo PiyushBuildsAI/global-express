@@ -34,7 +34,7 @@ export default function OurNetworkPage() {
           </>
         }
         intro="A working network of manufacturers, processors and logistics partners across India, and supplier relationships across nine world regions. You get the access — never the directory."
-        crumbs={[{ label: "Our Network" }]}
+        crumbs={[{ label: "Our Network", href: "/our-network" }]}
         image="/images/ship-at-sea.jpg"
         imageAlt="Container vessel at sea"
         meta={[

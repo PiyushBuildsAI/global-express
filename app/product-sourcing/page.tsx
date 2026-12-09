@@ -69,7 +69,7 @@ export default function ProductSourcingPage() {
           </>
         }
         intro="A sourcing brief, not a shopping cart. Share the specification, volume and target price — we will match it against Indian manufacturers or international suppliers and come back with a verifiable option."
-        crumbs={[{ label: "Product Sourcing" }]}
+        crumbs={[{ label: "Product Sourcing", href: "/product-sourcing" }]}
         image="/images/welding.jpg"
         imageAlt="Fabrication work inside an Indian manufacturing unit"
         meta={[

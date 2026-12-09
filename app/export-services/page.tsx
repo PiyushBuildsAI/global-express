@@ -61,7 +61,7 @@ export default function ExportServicesPage() {
           </>
         }
         intro="We source the manufacturer, confirm the specification, inspect the goods and coordinate documents and freight. One desk, one file, from your first enquiry to the buyer's door."
-        crumbs={[{ label: "Export Services" }]}
+        crumbs={[{ label: "Export Services", href: "/export-services" }]}
         image="/images/containers-aerial.jpg"
         imageAlt="Containers stacked at an international port"
         meta={[

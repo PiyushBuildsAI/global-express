@@ -26,7 +26,7 @@ export default function IndustriesPage() {
           </>
         }
         intro="Every sector has its own specification language, compliance requirements and logistics realities. Our desks are organised around those differences, not around generic product lists."
-        crumbs={[{ label: "Industries We Serve" }]}
+        crumbs={[{ label: "Industries We Serve", href: "/industries" }]}
         image="/images/automation.jpg"
         imageAlt="Automated production line in a manufacturing plant"
         meta={[

@@ -111,7 +111,7 @@ export function Breadcrumbs({
   items,
   dark = false,
 }: {
-  items: { label: string; href?: string }[];
+  items: { label: string; href: string }[];
   dark?: boolean;
 }) {
   return (
@@ -126,15 +126,20 @@ export function Breadcrumbs({
             Home
           </Link>
         </li>
-        {items.map((item) => (
-          <li key={item.label} className="flex items-center gap-2">
+        {items.map((item, index) => (
+          <li key={item.href} className="flex items-center gap-2">
             <span aria-hidden="true" className="opacity-50">/</span>
-            {item.href ? (
+            {index === items.length - 1 ? (
+              <span
+                aria-current="page"
+                className={dark ? "text-white/80" : "text-ink/70"}
+              >
+                {item.label}
+              </span>
+            ) : (
               <Link href={item.href} className="transition-colors hover:text-sky-2">
                 {item.label}
               </Link>
-            ) : (
-              <span className={dark ? "text-white/80" : "text-ink/70"}>{item.label}</span>
             )}
           </li>
         ))}
@@ -155,7 +160,7 @@ export function PageHero({
 }: {
   title: ReactNode;
   intro: string;
-  crumbs: { label: string; href?: string }[];
+  crumbs: { label: string; href: string }[];
   eyebrow?: string;
   actions?: { label: string; href: string; primary?: boolean }[];
   meta?: { label: string; value: string }[];
@@ -246,9 +251,7 @@ export function PageHero({
                 "@type": "ListItem",
                 position: index + 2,
                 name: crumb.label,
-                ...(crumb.href
-                  ? { item: `${site.url.replace(/\/$/, "")}${crumb.href}` }
-                  : {}),
+                item: `${site.url.replace(/\/$/, "")}${crumb.href}`,
               })),
             ],
           }),

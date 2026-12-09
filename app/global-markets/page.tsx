@@ -32,7 +32,7 @@ export default function GlobalMarketsPage() {
           </>
         }
         intro="Where our buyers and suppliers are, and how we route cargo from India to each region. Country profiles are added as operations expand — only where we can genuinely support the trade."
-        crumbs={[{ label: "Global Markets" }]}
+        crumbs={[{ label: "Global Markets", href: "/global-markets" }]}
         image="/images/plane.jpg"
         imageAlt="Cargo aircraft at an international airport"
         meta={[

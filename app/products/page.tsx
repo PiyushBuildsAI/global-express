@@ -57,7 +57,7 @@ export default function ProductsPage({ searchParams }: PageProps<"/products">) {
           </>
         }
         intro="Indian agriculture, textiles, metals, engineering, chemicals, consumer goods and regulated categories — each with sourcing regions, capabilities and a direct enquiry route."
-        crumbs={[{ label: "Products" }]}
+        crumbs={[{ label: "Products", href: "/products" }]}
         image="/images/containers-aerial.jpg"
         imageAlt="Export containers at an international terminal"
         meta={[

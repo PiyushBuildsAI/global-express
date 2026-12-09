@@ -72,7 +72,7 @@ export default function TradeInsightsPage() {
           </>
         }
         intro="Product-level opportunities, foreign brands entering India and Indian brands selling abroad — a working list our desk uses for conversations, not a prediction of profit."
-        crumbs={[{ label: "Trade Insights" }]}
+        crumbs={[{ label: "Trade Insights", href: "/trade-insights" }]}
         image="/images/port-aerial.jpg"
         imageAlt="Aerial view of a container port"
         meta={[

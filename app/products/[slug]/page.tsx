@@ -59,7 +59,10 @@ export default async function ProductCategoryPage({ params }: PageProps<"/produc
         eyebrow="Product category"
         title={category.name}
         intro={category.summary}
-        crumbs={[{ label: "Products", href: "/products" }, { label: category.name }]}
+        crumbs={[
+          { label: "Products", href: "/products" },
+          { label: category.name, href: `/products/${category.slug}` },
+        ]}
         image={category.image}
         imageAlt={category.imageAlt}
         meta={[

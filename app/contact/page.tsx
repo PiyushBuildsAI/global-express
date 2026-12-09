@@ -80,7 +80,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
           </>
         }
         intro="Export, import, sourcing, partnership or freight — send the requirement and a manager who handles that trade lane will reply personally. No call centre, no ticket queue."
-        crumbs={[{ label: "Contact Us" }]}
+        crumbs={[{ label: "Contact Us", href: "/contact" }]}
         image="/images/containers-aerial.jpg"
         imageAlt="Containers stacked at an international port"
         meta={[

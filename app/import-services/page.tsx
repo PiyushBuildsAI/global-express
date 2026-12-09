@@ -50,7 +50,7 @@ export default function ImportServicesPage() {
           </>
         }
         intro="From a single machine to a container programme, we identify overseas manufacturers, verify the product, estimate the landed cost and coordinate freight and customs into India."
-        crumbs={[{ label: "Import Services" }]}
+        crumbs={[{ label: "Import Services", href: "/import-services" }]}
         image="/images/plane.jpg"
         imageAlt="Cargo aircraft on the apron at an international airport"
         meta={[

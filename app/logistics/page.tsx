@@ -28,7 +28,7 @@ export default function LogisticsPage() {
           </>
         }
         intro="Sea, air, road and rail — compared on transit, cost and cargo suitability, then booked and tracked under the same file as your order."
-        crumbs={[{ label: "Logistics & Freight" }]}
+        crumbs={[{ label: "Logistics & Freight", href: "/logistics" }]}
         image="/images/truck.jpg"
         imageAlt="Freight truck moving export cargo"
         meta={[

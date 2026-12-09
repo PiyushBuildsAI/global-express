@@ -38,7 +38,10 @@ export default async function MarketPage({ params }: PageProps<"/global-markets/
         eyebrow="Market profile"
         title={region.name}
         intro={region.overview}
-        crumbs={[{ label: "Global Markets", href: "/global-markets" }, { label: region.name }]}
+        crumbs={[
+          { label: "Global Markets", href: "/global-markets" },
+          { label: region.name, href: `/global-markets/${region.slug}` },
+        ]}
         image={region.image}
         imageAlt={region.name}
         meta={[

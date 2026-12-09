@@ -23,7 +23,7 @@ export function LegalPage({
         eyebrow="Company policy"
         title={title}
         intro={intro}
-        crumbs={[{ label: "Legal" }, { label: title }]}
+        crumbs={[{ label: title, href: slug }]}
         image="/images/warehouse.jpg"
         imageAlt="Export cargo staged in a warehouse"
         actions={[{ label: "Contact the trade desk", href: "/contact", primary: true }]}

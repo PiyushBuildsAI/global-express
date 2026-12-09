@@ -25,7 +25,7 @@ export default function HowItWorksPage() {
           </>
         }
         intro="Twelve clear stages across export and import — each with a named owner, a document and a decision point. You approve the price and specification before anything moves."
-        crumbs={[{ label: "How It Works" }]}
+        crumbs={[{ label: "How It Works", href: "/how-it-works" }]}
         image="/images/warehouse.jpg"
         imageAlt="Palletised export cargo inside a warehouse"
         meta={[

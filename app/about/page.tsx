@@ -61,7 +61,7 @@ export default function AboutPage() {
           </>
         }
         intro="Global Express began as a regional sourcing desk in India. Today the same team coordinates manufacturers across every Indian state and suppliers across nine world regions — still with one manager accountable for your file."
-        crumbs={[{ label: "About Us" }]}
+        crumbs={[{ label: "About Us", href: "/about" }]}
         image="/images/ship-at-sea.jpg"
         imageAlt="Container ship at sea carrying export cargo"
         meta={[

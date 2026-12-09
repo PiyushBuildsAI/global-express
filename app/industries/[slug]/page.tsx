@@ -43,7 +43,10 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         eyebrow={industry.kicker}
         title={industry.name}
         intro={industry.summary}
-        crumbs={[{ label: "Industries", href: "/industries" }, { label: industry.name }]}
+        crumbs={[
+          { label: "Industries", href: "/industries" },
+          { label: industry.name, href: `/industries/${industry.slug}` },
+        ]}
         image={industry.image}
         imageAlt={industry.name}
         meta={[
