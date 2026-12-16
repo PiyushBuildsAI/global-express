@@ -150,7 +150,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
                 </p>
                 <p className="flex items-start gap-2">
                   <Globe2 size={13} strokeWidth={2} className="mt-0.5 shrink-0 text-royal" />
-                  English · Hindi · Gujarati
+                  English · Hindi · Punjabi
                 </p>
               </div>
             </div>

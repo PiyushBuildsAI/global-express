@@ -109,7 +109,7 @@ const organizationSchema = {
     contactType: "sales",
     email: site.email,
     telephone: site.phone,
-    availableLanguage: ["English", "Hindi", "Gujarati"],
+    availableLanguage: ["English", "Hindi", "Punjabi"],
   },
   knowsAbout: [
     "Import",
