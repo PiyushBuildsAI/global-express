@@ -79,12 +79,12 @@ export function SiteHeader() {
       </div>
 
       <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur-md">
-        <div className="shell flex h-[68px] items-center justify-between gap-4 md:h-[76px]">
-          <Logo variant="dark" className="shrink-0" />
+        <div className="shell flex h-[76px] items-center justify-between gap-4 md:h-[92px]">
+          <Logo variant="dark" size="xl" className="shrink-0" />
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-0.5 rounded-full border border-line bg-paper/80 p-1 lg:flex"
+            className="hidden items-center gap-0 rounded-full border border-line bg-paper/80 p-0.5 xl:flex 2xl:gap-0.5 2xl:p-1"
           >
             {primaryNav.slice(1).map((item) => {
               const active =
@@ -95,7 +95,7 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   aria-label={item.label}
-                  className={`rounded-full px-2.5 py-2 text-[11.5px] font-bold transition-colors ${
+                  className={`rounded-full px-2 py-1.5 text-[11px] font-bold transition-colors 2xl:px-2.5 2xl:py-2 2xl:text-[11.5px] ${
                     active
                       ? "bg-royal text-white shadow-[0_8px_18px_-10px_rgba(18,87,196,.9)]"
                       : "text-ink/70 hover:bg-white hover:text-royal"
@@ -125,7 +125,7 @@ export function SiteHeader() {
               aria-label="Open menu"
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-royal hover:text-royal lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-royal hover:text-royal xl:hidden"
             >
               <Menu size={18} strokeWidth={2} />
             </button>
@@ -140,13 +140,13 @@ export function SiteHeader() {
         aria-label="Site menu"
         aria-hidden={!open}
         inert={!open}
-        className={`fixed inset-0 z-[60] bg-white transition-all duration-300 lg:hidden ${
+        className={`fixed inset-0 z-[60] bg-white transition-all duration-300 xl:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
         <div className="flex h-full flex-col">
-          <div className="shell flex h-[68px] shrink-0 items-center justify-between border-b border-line md:h-[76px]">
-            <Logo variant="dark" />
+          <div className="shell flex h-[76px] shrink-0 items-center justify-between border-b border-line md:h-[92px]">
+            <Logo variant="dark" size="xl" />
             <button
               type="button"
               onClick={() => setOpen(false)}

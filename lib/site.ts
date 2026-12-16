@@ -10,7 +10,7 @@ export const site = {
     "Import, export and product sourcing from India. Direct manufacturer access, inspection and one accountable trade desk. Trusted since 2016.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.globalexpress.group",
   email: "info@globalexpress.group",
-  phone: "+91 911-555-3553",
+  phone: "+91 9115-553-553",
   phoneHref: "tel:+919115553553",
   whatsapp: "https://wa.me/919115553553",
   location: "66 Basant Avenue, Pakhowal Road, Ludhiana, Punjab, India",

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, ClipboardCheck, FileCheck2, ShieldCheck } from "lucide-react";
 import { CtaBand, PageHero, ProcessSteps, SectionHead } from "@/components/ui";
 import { exportSteps, importSteps } from "@/lib/services";
+import { site } from "@/lib/site";
 import { seoKeywords } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ export default function HowItWorksPage() {
         ]}
         actions={[
           { label: "Start an enquiry", href: "/contact", primary: true },
-          { label: "Talk on WhatsApp", href: "https://wa.me/9118001234567" },
+          { label: "Talk on WhatsApp", href: site.whatsapp },
         ]}
       />
 

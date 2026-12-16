@@ -3,12 +3,24 @@ import Link from "next/link";
 
 type LogoProps = {
   variant?: "light" | "dark";
-  size?: "md" | "lg";
+  size?: "md" | "lg" | "xl";
   className?: string;
 };
 
 export function Logo({ variant = "dark", size = "md", className = "" }: LogoProps) {
   const light = variant === "light";
+  const imageClass =
+    size === "xl"
+      ? "h-12 w-auto md:h-14"
+      : size === "lg"
+        ? "h-11 w-auto md:h-14"
+        : "h-10 w-auto md:h-11";
+  const textClass =
+    size === "xl"
+      ? "text-[24px] md:text-[28px]"
+      : size === "lg"
+        ? "text-[22px] md:text-[26px]"
+        : "text-[18px] md:text-[21px]";
   return (
     <Link
       href="/"
@@ -29,13 +41,13 @@ export function Logo({ variant = "dark", size = "md", className = "" }: LogoProp
           width={88}
           height={88}
           priority
-          className="h-10 w-auto md:h-11"
+          className={imageClass}
         />
       </span>
       <span
-        className={`whitespace-nowrap font-extrabold leading-none tracking-[-0.035em] ${
-          size === "lg" ? "text-[22px] md:text-[26px]" : "text-[18px] md:text-[21px]"
-        } ${light ? "text-[#45d394]" : "text-leaf"}`}
+        className={`whitespace-nowrap font-extrabold leading-none tracking-[-0.035em] ${textClass} ${
+          light ? "text-[#45d394]" : "text-leaf"
+        }`}
       >
         Global Express
       </span>
