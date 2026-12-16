@@ -222,9 +222,29 @@ export default function Home() {
             </div>
 
             <div className="relative flex flex-col px-5 pb-9 pt-8 sm:px-9 md:pb-10 md:pt-9 lg:min-h-[400px] lg:justify-center lg:px-12 lg:pb-9 lg:pt-9 2xl:px-14 2xl:pb-8 2xl:pt-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-white/80 backdrop-blur-sm">
-                <BadgeCheck size={13} className="text-gold" strokeWidth={2.2} />
-                India&apos;s trusted trade house since {site.founded}
+              <div>
+                <div className="flex items-center gap-2.5 sm:gap-3.5">
+                  <Image
+                    src="/images/global-express-icon-light.svg"
+                    alt=""
+                    aria-hidden="true"
+                    width={1023}
+                    height={902}
+                    priority
+                    unoptimized
+                    className="h-11 w-auto shrink-0 sm:h-16 md:h-20 lg:h-24"
+                  />
+                  <span className="whitespace-nowrap text-[24px] font-extrabold leading-none tracking-[-0.04em] text-white sm:text-[38px] md:text-[52px] lg:text-[60px] 2xl:text-[64px]">
+                    Global <span className="text-[#65B82E]">Express</span>
+                  </span>
+                </div>
+                <div className="mt-3 flex max-w-[620px] items-center gap-2 sm:gap-3">
+                  <span aria-hidden="true" className="h-px flex-1 bg-white/30" />
+                  <p className="whitespace-nowrap text-[8px] font-bold uppercase tracking-[0.11em] text-white/90 sm:text-[10.5px] sm:tracking-[0.16em] md:text-[12px]">
+                    India&apos;s trusted trade house since {site.founded}
+                  </p>
+                  <span aria-hidden="true" className="h-px flex-1 bg-white/30" />
+                </div>
               </div>
 
               <h1 className="display mt-4 max-w-[640px] text-[32px] text-white sm:text-[42px] lg:text-[46px] xl:text-[48px] 2xl:text-[44px]">
