@@ -225,7 +225,7 @@ export default function Home() {
               <div>
                 <div className="flex items-center gap-2.5 sm:gap-3.5">
                   <Image
-                    src="/images/global-express-icon-light.svg"
+                    src="/images/global-express-icon.svg"
                     alt=""
                     aria-hidden="true"
                     width={1023}
