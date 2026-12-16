@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, BadgeCheck, Globe2, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Globe2, ShieldCheck } from "lucide-react";
 import { BrandMarquee } from "@/components/brand-marquee";
 import { CtaBand, PageHero } from "@/components/ui";
 import { brandCategories, brands, featuredBrands } from "@/lib/brands";
@@ -118,6 +118,47 @@ export default function BrandsPage() {
                 </ul>
               </div>
             ))}
+          </div>
+
+          <div className="panel-navy noise mt-5 rounded-2xl p-5 text-white md:p-6">
+            <div className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+              <div>
+                <p className="eyebrow eyebrow-light">Can&apos;t find your brand?</p>
+                <h3 className="display mt-2 text-[22px] sm:text-[26px]">
+                  Ask for the brand you need.
+                </h3>
+                <p className="mt-2 max-w-[440px] text-[12.5px] leading-5 text-white/65">
+                  Not every brand or product we can source is listed here. Tell us the brand,
+                  product and destination — the brand desk checks availability, channel rules
+                  and landed cost before you commit.
+                </p>
+              </div>
+              <form
+                action="/contact"
+                method="get"
+                className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
+              >
+                <input type="hidden" name="type" value="brand" />
+                <label htmlFor="brand-request" className="sr-only">
+                  Brand, product and destination you are looking for
+                </label>
+                <input
+                  id="brand-request"
+                  name="request"
+                  required
+                  placeholder="Brand, product and destination…"
+                  className="h-11 min-w-0 flex-1 rounded-xl border border-white/15 bg-white/10 px-3.5 text-[12.5px] text-white outline-none placeholder:text-white/40 focus:border-sky-2"
+                />
+                <button type="submit" className="btn btn-gold group shrink-0">
+                  Ask for a brand
+                  <ArrowRight
+                    size={14}
+                    strokeWidth={2.4}
+                    className="transition-transform group-hover:translate-x-0.5"
+                  />
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </section>

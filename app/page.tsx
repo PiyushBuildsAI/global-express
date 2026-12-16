@@ -365,6 +365,13 @@ export default function Home() {
               <ArrowRight size={11} strokeWidth={2.4} />
             </Link>
             <Link
+              href="/contact?type=brand"
+              className="mt-1 inline-flex items-center gap-1 text-[10.5px] font-bold text-muted transition-colors hover:text-royal"
+            >
+              Ask for a brand
+              <ArrowRight size={11} strokeWidth={2.4} />
+            </Link>
+            <Link
               href="/trade-insights"
               className="mt-1 inline-flex items-center gap-1 text-[10.5px] font-bold text-muted transition-colors hover:text-royal"
             >

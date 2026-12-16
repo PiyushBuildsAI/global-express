@@ -80,7 +80,6 @@ export const footerColumns = [
       { label: "About Global Express", href: "/about" },
       { label: "Contact the trade desk", href: "/contact" },
       { label: "Become a partner", href: "/contact?type=partner" },
-      { label: "Careers", href: "/contact?type=careers" },
     ],
   },
 ] as const;

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { site } from "@/lib/site";
 
-const enquiryTypes = new Set(["export", "import", "partner", "logistics", "general"]);
+const enquiryTypes = new Set(["export", "import", "partner", "logistics", "general", "brand"]);
 
 const typeLabel: Record<string, string> = {
   export: "Export from India",
@@ -12,6 +12,7 @@ const typeLabel: Record<string, string> = {
   partner: "Business partnership",
   logistics: "Logistics / freight",
   general: "Product request",
+  brand: "Brand request",
 };
 
 type Status = "idle" | "sending" | "sent" | "error";
