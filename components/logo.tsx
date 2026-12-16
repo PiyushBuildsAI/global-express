@@ -3,16 +3,17 @@ import Link from "next/link";
 
 type LogoProps = {
   variant?: "light" | "dark";
+  size?: "md" | "lg";
   className?: string;
 };
 
-export function Logo({ variant = "dark", className = "" }: LogoProps) {
+export function Logo({ variant = "dark", size = "md", className = "" }: LogoProps) {
   const light = variant === "light";
   return (
     <Link
       href="/"
       aria-label="Global Express home"
-      className={`group inline-flex shrink-0 items-center ${className}`}
+      className={`group inline-flex shrink-0 items-center gap-2.5 ${className}`}
     >
       <span
         className={
@@ -30,6 +31,13 @@ export function Logo({ variant = "dark", className = "" }: LogoProps) {
           priority
           className="h-10 w-auto md:h-11"
         />
+      </span>
+      <span
+        className={`whitespace-nowrap font-extrabold leading-none tracking-[-0.035em] ${
+          size === "lg" ? "text-[22px] md:text-[26px]" : "text-[18px] md:text-[21px]"
+        } ${light ? "text-[#45d394]" : "text-leaf"}`}
+      >
+        Global Express
       </span>
     </Link>
   );

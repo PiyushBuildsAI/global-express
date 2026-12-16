@@ -25,7 +25,7 @@ export function SiteFooter() {
       <div className="shell relative">
         <div className="grid gap-10 py-14 md:py-16 lg:grid-cols-[1.25fr_2.1fr_1.1fr] lg:gap-12">
           <div>
-            <Logo variant="light" />
+            <Logo variant="light" size="lg" />
             <p className="mt-5 max-w-[290px] text-[13px] leading-6 text-white/55">
               Connecting India to the world and the world to India — with direct
               manufacturer access, in-house inspection and one accountable desk.

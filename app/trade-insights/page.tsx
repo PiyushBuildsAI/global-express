@@ -3,13 +3,13 @@ import Link from "next/link";
 import { ArrowUpRight, BadgeCheck, Globe2, Ship, TrendingUp } from "lucide-react";
 import { BrandMarquee } from "@/components/brand-marquee";
 import { CtaBand, PageHero } from "@/components/ui";
-import { brands, featuredBrands } from "@/lib/brands";
+import { brands, indianExportBrands } from "@/lib/brands";
 import { seoKeywords } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: "What Is Importing & Exporting in India | Trade Insights" },
   description:
-    "Product-level import and export opportunities in India, foreign brands entering the market, and Indian brands selling overseas — with the sourcing routes behind them.",
+    "Product-level import and export opportunities in India, foreign and luxury brands entering the market, and Indian brands selling overseas — with the sourcing routes behind them.",
   keywords: [
     ...seoKeywords.markets,
     "what is importing and exporting in India",
@@ -52,13 +52,8 @@ const indianExporters = [
   { brand: "NESCAFÉ Sunrise", product: "Instant coffee", opportunity: "UAE, Saudi Arabia, Singapore" },
 ] as const;
 
-const watchBrands = brands.filter((brand) => brand.category === "Luxury watches");
-const retailBrands = brands.filter((brand) =>
-  ["Footwear", "Performance footwear", "Luxury fashion", "Bags & accessories", "Fashion & accessories", "Travel & accessories"].includes(
-    brand.category
-  )
-);
-const indiaBrands = brands.filter((brand) => brand.origin === "India");
+const luxuryBrands = brands;
+const indiaBrands = indianExportBrands;
 
 export default function TradeInsightsPage() {
   return (
@@ -168,7 +163,7 @@ export default function TradeInsightsPage() {
             {[
               { value: "CHF 296m", label: "2025 imports" },
               { value: "+35%", label: "vs 2023" },
-              { value: String(watchBrands.length), label: "watch brands in view" },
+              { value: String(luxuryBrands.length), label: "luxury brands in view" },
             ].map((stat) => (
               <div key={stat.label} className="rounded-2xl border border-line bg-paper/60 p-4">
                 <p className="text-[20px] font-extrabold leading-none text-ink">{stat.value}</p>
@@ -241,25 +236,32 @@ export default function TradeInsightsPage() {
             <div>
               <p className="eyebrow">Brand desk</p>
               <h2 className="display mt-3 text-[26px] sm:text-[32px]">
-                Watches, footwear and fashion in distribution
+                Luxury watches, fashion, beauty, cars and lifestyle
               </h2>
               <p className="mt-2 max-w-[620px] text-[12.5px] leading-6 text-muted">
-                A selection of international and Indian names our trade desk handles
-                conversations around — watches, performance footwear, luxury fashion and
-                Indian export brands. Brand names are trademarks of their owners; references
-                describe product categories and distribution channels, not endorsement.
+                Our brand desk handles enquiries across luxury categories — watches,
+                fashion, leather goods, jewellery, beauty, automobiles, footwear, fine
+                spirits and home lifestyle — plus Indian export brands. Brand names are
+                trademarks of their owners; references describe product categories and
+                distribution channels, not endorsement.
               </p>
             </div>
-            <Link href="/contact?type=partner" className="btn btn-outline-dark">
-              Discuss distribution
-              <ArrowUpRight size={14} strokeWidth={2.2} />
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/brands" className="btn btn-outline-dark">
+                Brands we work with
+                <ArrowUpRight size={14} strokeWidth={2.2} />
+              </Link>
+              <Link href="/contact?type=partner" className="btn btn-outline-dark">
+                Discuss distribution
+                <ArrowUpRight size={14} strokeWidth={2.2} />
+              </Link>
+            </div>
           </div>
         </div>
 
         <div className="mt-7 space-y-0 border-y border-line">
-          <BrandMarquee brands={watchBrands} />
-          <BrandMarquee brands={retailBrands} />
+          <BrandMarquee brands={luxuryBrands.slice(0, 33)} />
+          <BrandMarquee brands={luxuryBrands.slice(33)} />
           <BrandMarquee brands={indiaBrands} />
         </div>
 
@@ -301,7 +303,7 @@ export default function TradeInsightsPage() {
 
       <section className="border-t border-line bg-white py-8">
         <div className="shell">
-          <BrandMarquee brands={featuredBrands} tone="dark" />
+          <BrandMarquee brands={luxuryBrands.slice(0, 20)} tone="dark" />
         </div>
       </section>
     </>

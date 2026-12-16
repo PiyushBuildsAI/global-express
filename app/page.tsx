@@ -338,8 +338,15 @@ export default function Home() {
               Names we source, move and place
             </p>
             <Link
+              href="/brands"
+              className="mt-1.5 flex items-center gap-1 text-[10.5px] font-bold text-royal transition-colors hover:text-royal-2"
+            >
+              Brands we work with
+              <ArrowRight size={11} strokeWidth={2.4} />
+            </Link>
+            <Link
               href="/trade-insights"
-              className="mt-1.5 inline-flex items-center gap-1 text-[10.5px] font-bold text-muted transition-colors hover:text-royal"
+              className="mt-1 inline-flex items-center gap-1 text-[10.5px] font-bold text-muted transition-colors hover:text-royal"
             >
               Trade insights
               <ArrowRight size={11} strokeWidth={2.4} />
